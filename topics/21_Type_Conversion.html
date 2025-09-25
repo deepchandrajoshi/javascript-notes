@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Type Conversion Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #8e44ad;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔄 JavaScript Type Conversion Notes</h1>
+
+  <p>✅ JavaScript is a dynamically typed language. It automatically converts values from one type to another when needed. You can also manually convert types.</p>
+
+  <h2>1. Type Conversion (Explicit)</h2>
+  <p>Manually converting data types using built-in functions:</p>
+  <pre>
+// Convert to String
+let num = 123;
+let str = String(num);
+console.log(str, typeof str); // "123" string
+
+// Convert to Number
+let str2 = "456";
+let num2 = Number(str2);
+console.log(num2, typeof num2); // 456 number
+
+// Convert to Boolean
+let value = 0;
+let bool = Boolean(value);
+console.log(bool, typeof bool); // false boolean
+  </pre>
+
+  <h2>2. Type Coercion (Implicit)</h2>
+  <p>JavaScript automatically converts types in certain operations:</p>
+  <pre>
+console.log(5 + "5"); // "55"  (number + string = string)
+console.log("5" * 2); // 10    (string * number = number)
+console.log(1 + true); // 2    (true -> 1)
+console.log(0 == false); // true
+  </pre>
+
+  <h2>3. Common Conversion Functions</h2>
+  <ul>
+    <li><code>String(value)</code> → Converts any value to a string</li>
+    <li><code>Number(value)</code> → Converts to number, returns NaN if invalid</li>
+    <li><code>parseInt(string)</code> → Converts string to integer</li>
+    <li><code>parseFloat(string)</code> → Converts string to float</li>
+    <li><code>Boolean(value)</code> → Converts to boolean</li>
+  </ul>
+
+  <h2>4. Truthy & Falsy Values</h2>
+  <p>Falsy values (converted to false in Boolean context):</p>
+  <pre>
+false, 0, "", null, undefined, NaN
+  </pre>
+  <p>Everything else is <strong>truthy</strong>.</p>
+
+  <h2>5. Example: Mixing Types</h2>
+  <pre>
+let a = "10";
+let b = 5;
+
+console.log(a + b); // "105" (string)
+console.log(Number(a) + b); // 15 (number)
+console.log(a * 2); // 20 (string converted to number)
+console.log(Boolean(a)); // true
+console.log(Boolean("")); // false
+  </pre>
+
+  <h2>6. Important Notes</h2>
+  <ul>
+    <li>Be careful with implicit type coercion; it can lead to unexpected results.</li>
+    <li>Use <code>===</code> instead of <code>==</code> to avoid type coercion in comparisons.</li>
+    <li>Always convert types explicitly when needed for clarity.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Conversion</th>
+      <th>Method</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>To String</td>
+      <td>String(value)</td>
+      <td>String(123) → "123"</td>
+    </tr>
+    <tr>
+      <td>To Number</td>
+      <td>Number(value)</td>
+      <td>Number("456") → 456</td>
+    </tr>
+    <tr>
+      <td>To Boolean</td>
+      <td>Boolean(value)</td>
+      <td>Boolean(0) → false</td>
+    </tr>
+    <tr>
+      <td>Parse Integer</td>
+      <td>parseInt(string)</td>
+      <td>parseInt("10") → 10</td>
+    </tr>
+    <tr>
+      <td>Parse Float</td>
+      <td>parseFloat(string)</td>
+      <td>parseFloat("10.5") → 10.5</td>
+    </tr>
+  </table>
+
+</body>
+</html>

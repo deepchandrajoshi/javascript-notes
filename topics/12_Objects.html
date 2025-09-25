@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Objects Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center; /* Center main heading */
+    }
+    h2 {
+      margin-top: 20px;
+      color: #16a085;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗂️ JavaScript Objects Notes</h1>
+
+  <p>✅ Objects are collections of key-value pairs used to store structured data. They allow you to group related data and functionality.</p>
+
+  <h2>1. Creating Objects</h2>
+  <pre>
+// Using object literal
+const person = {
+  name: "Alice",
+  age: 25,
+  city: "Paris"
+};
+
+// Using Object constructor
+const person2 = new Object();
+person2.name = "Bob";
+person2.age = 30;
+person2.city = "London";
+  </pre>
+
+  <h2>2. Accessing Properties</h2>
+  <pre>
+console.log(person.name);      // Alice
+console.log(person["age"]);    // 25
+
+// Dynamic property access
+let prop = "city";
+console.log(person[prop]);     // Paris
+  </pre>
+
+  <h2>3. Adding & Updating Properties</h2>
+  <pre>
+person.country = "France";   // Add new property
+person.age = 26;             // Update property
+console.log(person);
+  </pre>
+
+  <h2>4. Deleting Properties</h2>
+  <pre>
+delete person.city;
+console.log(person);
+  </pre>
+
+  <h2>5. Object Methods</h2>
+  <pre>
+const person = {
+  name: "Alice",
+  age: 25,
+  greet: function() {
+    console.log(`Hello, my name is ${this.name}`);
+  }
+};
+
+person.greet(); // Hello, my name is Alice
+
+// ES6 shorthand
+const person2 = {
+  name: "Bob",
+  age: 30,
+  greet() {
+    console.log(`Hi, I am ${this.name}`);
+  }
+};
+  </pre>
+
+  <h2>6. Iterating Over Objects</h2>
+  <pre>
+for (let key in person) {
+  console.log(key, ":", person[key]);
+}
+
+// Using Object.keys, Object.values, Object.entries
+console.log(Object.keys(person));    // ["name","age","greet"]
+console.log(Object.values(person));  // ["Alice",25,function…]
+console.log(Object.entries(person)); // [["name","Alice"],["age",25],…]
+  </pre>
+
+  <h2>7. Important Notes</h2>
+  <ul>
+    <li>Keys are strings (or symbols); values can be any type.</li>
+    <li>Objects are mutable, even if declared with <code>const</code>.</li>
+    <li><code>this</code> refers to the current object inside a method.</li>
+    <li>Use <code>Object.freeze()</code> to make an object immutable.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Action</th>
+      <th>Syntax / Method</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Create Object</td>
+      <td>Literal / new Object()</td>
+      <td>Create a new object</td>
+      <td>const obj = {a:1, b:2}</td>
+    </tr>
+    <tr>
+      <td>Access Property</td>
+      <td>obj.key / obj["key"]</td>
+      <td>Get property value</td>
+      <td>obj.name → "Alice"</td>
+    </tr>
+    <tr>
+      <td>Add / Update Property</td>
+      <td>obj.key = value</td>
+      <td>Add or modify property</td>
+      <td>obj.age = 26</td>
+    </tr>
+    <tr>
+      <td>Delete Property</td>
+      <td>delete obj.key</td>
+      <td>Remove property</td>
+      <td>delete obj.city</td>
+    </tr>
+    <tr>
+      <td>Object Method</td>
+      <td>obj.method()</td>
+      <td>Define function inside object</td>
+      <td>obj.greet()</td>
+    </tr>
+    <tr>
+      <td>Iterate</td>
+      <td>for…in, Object.keys(), Object.values(), Object.entries()</td>
+      <td>Loop through keys/values</td>
+      <td>for(let k in obj) console.log(k,obj[k])</td>
+    </tr>
+  </table>
+
+</body>
+</html>

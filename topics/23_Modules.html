@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Modules Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #27ae60;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>📦 JavaScript Modules & Imports/Exports Notes</h1>
+
+  <p>✅ JavaScript modules allow you to split code into separate files, making it easier to organize, reuse, and maintain.</p>
+
+  <h2>1. Exporting</h2>
+  <p>You can export variables, functions, or classes from a module so they can be used in another file.</p>
+
+  <h3>a) Named Exports</h3>
+  <pre>
+// utils.js
+export const PI = 3.14;
+export function add(a, b) {
+  return a + b;
+}
+  </pre>
+
+  <h3>b) Default Export</h3>
+  <pre>
+// calculator.js
+export default function multiply(a, b) {
+  return a * b;
+}
+  </pre>
+
+  <h2>2. Importing</h2>
+  <p>Use <code>import</code> to bring exported code into another file.</p>
+
+  <h3>a) Import Named Exports</h3>
+  <pre>
+import { PI, add } from './utils.js';
+
+console.log(PI);        // 3.14
+console.log(add(2, 3)); // 5
+  </pre>
+
+  <h3>b) Import Default Export</h3>
+  <pre>
+import multiply from './calculator.js';
+
+console.log(multiply(2, 3)); // 6
+  </pre>
+
+  <h3>c) Import All as Object</h3>
+  <pre>
+import * as Utils from './utils.js';
+
+console.log(Utils.PI);      // 3.14
+console.log(Utils.add(4,5));// 9
+  </pre>
+
+  <h2>3. Advantages of Modules</h2>
+  <ul>
+    <li>Encapsulation: Avoids polluting global namespace.</li>
+    <li>Code Reusability: Use the same module in multiple files.</li>
+    <li>Maintainability: Easier to read and organize code.</li>
+    <li>Lazy Loading: Modules can be loaded dynamically if needed.</li>
+  </ul>
+
+  <h2>4. Dynamic Import</h2>
+  <p>You can import modules dynamically using <code>import()</code> function:</p>
+  <pre>
+async function loadModule() {
+  const module = await import('./utils.js');
+  console.log(module.add(2,3));
+}
+
+loadModule();
+  </pre>
+
+  <h2>5. Important Notes</h2>
+  <ul>
+    <li>Modules are automatically in <strong>strict mode</strong>.</li>
+    <li>Always use <code>type="module"</code> in the script tag when using modules in HTML:</li>
+    <pre>&lt;script type="module" src="main.js"&gt;&lt;/script&gt;</pre>
+    <li>Default export can be imported with any name; named exports must match the exported name.</li>
+    <li>Modules support cyclic imports, but they should be handled carefully to avoid issues.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Concept</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Named Export</td>
+      <td>Export multiple variables/functions by name</td>
+      <td>export const PI = 3.14;</td>
+    </tr>
+    <tr>
+      <td>Default Export</td>
+      <td>Export single value as default</td>
+      <td>export default function multiply(a,b){}</td>
+    </tr>
+    <tr>
+      <td>Named Import</td>
+      <td>Import specific exported names</td>
+      <td>import {PI, add} from './utils.js';</td>
+    </tr>
+    <tr>
+      <td>Default Import</td>
+      <td>Import default export</td>
+      <td>import multiply from './calculator.js';</td>
+    </tr>
+    <tr>
+      <td>Dynamic Import</td>
+      <td>Load module dynamically at runtime</td>
+      <td>const module = await import('./utils.js');</td>
+    </tr>
+  </table>
+
+</body>
+</html>

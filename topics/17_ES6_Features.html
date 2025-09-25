@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript ES6+ Features Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #27ae60;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚀 JavaScript ES6+ Features Notes</h1>
+
+  <p>✅ ES6+ (ECMAScript 2015 and later) introduced modern JavaScript features that improve readability, maintainability, and functionality.</p>
+
+  <h2>1. let & const</h2>
+  <pre>
+// Block-scoped variables
+let name = "Alice";
+const age = 25;
+
+// 'let' can be updated
+name = "Bob";
+
+// 'const' cannot be reassigned
+// age = 30; // Error
+  </pre>
+
+  <h2>2. Arrow Functions</h2>
+  <pre>
+// Shorter function syntax
+const add = (a, b) => a + b;
+
+const greet = name => console.log(`Hello, ${name}`);
+greet("Alice");
+  </pre>
+
+  <h2>3. Template Literals</h2>
+  <pre>
+const name = "Alice";
+const age = 25;
+
+// Backticks for interpolation
+const message = `My name is ${name} and I am ${age} years old.`;
+console.log(message);
+  </pre>
+
+  <h2>4. Default Parameters</h2>
+  <pre>
+function greet(name = "Guest") {
+  console.log(`Hello, ${name}`);
+}
+greet();        // Hello, Guest
+greet("Bob");   // Hello, Bob
+  </pre>
+
+  <h2>5. Destructuring</h2>
+  <pre>
+// Array destructuring
+const arr = [1, 2, 3];
+const [a, b, c] = arr;
+console.log(a, b, c); // 1 2 3
+
+// Object destructuring
+const person = {name:"Alice", age:25};
+const {name, age} = person;
+console.log(name, age); // Alice 25
+  </pre>
+
+  <h2>6. Spread & Rest Operators</h2>
+  <pre>
+// Spread (expand array)
+const arr1 = [1,2];
+const arr2 = [...arr1,3,4];
+console.log(arr2); // [1,2,3,4]
+
+// Rest (collect arguments)
+function sum(...numbers) {
+  return numbers.reduce((a,b)=>a+b, 0);
+}
+console.log(sum(1,2,3)); // 6
+  </pre>
+
+  <h2>7. Modules (import/export)</h2>
+  <pre>
+// export in module.js
+export const pi = 3.14;
+export function add(a,b){ return a+b; }
+
+// import in main.js
+import {pi, add} from './module.js';
+console.log(add(2,3));
+  </pre>
+
+  <h2>8. Promises</h2>
+  <pre>
+const promise = new Promise((resolve, reject) => {
+  let success = true;
+  if(success) resolve("Done");
+  else reject("Error");
+});
+
+promise.then(result => console.log(result))
+       .catch(error => console.log(error));
+  </pre>
+
+  <h2>9. Classes</h2>
+  <pre>
+class Person {
+  constructor(name, age){
+    this.name = name;
+    this.age = age;
+  }
+  greet() {
+    console.log(`Hello, my name is ${this.name}`);
+  }
+}
+
+const alice = new Person("Alice", 25);
+alice.greet();
+  </pre>
+
+  <h2>10. Optional Chaining & Nullish Coalescing</h2>
+  <pre>
+const user = {profile:{name:"Alice"}};
+console.log(user.profile?.name); // Alice
+console.log(user.address?.city);  // undefined
+
+const value = null ?? "Default";
+console.log(value); // Default
+  </pre>
+
+  <h2>11. Important Notes</h2>
+  <ul>
+    <li>ES6+ makes code cleaner, shorter, and easier to maintain.</li>
+    <li>Arrow functions do not bind their own <code>this</code>.</li>
+    <li>Template literals support multi-line strings and expression interpolation.</li>
+    <li>Destructuring and spread/rest operators simplify working with arrays and objects.</li>
+    <li>Modules allow code to be organized and reused across files.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Feature</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Arrow Function</td>
+      <td>Shorter function syntax</td>
+      <td>(a,b) => a+b</td>
+    </tr>
+    <tr>
+      <td>Template Literal</td>
+      <td>String interpolation</td>
+      <td>`Hello ${name}`</td>
+    </tr>
+    <tr>
+      <td>Destructuring</td>
+      <td>Extract values from arrays/objects</td>
+      <td>const {name} = obj</td>
+    </tr>
+    <tr>
+      <td>Spread / Rest</td>
+      <td>Expand / collect elements</td>
+      <td>[...arr], function(...args)</td>
+    </tr>
+    <tr>
+      <td>Modules</td>
+      <td>Import/export between files</td>
+      <td>import {x} from './file.js'</td>
+    </tr>
+    <tr>
+      <td>Promise</td>
+      <td>Handle async operations</td>
+      <td>new Promise((res,rej)=>{})</td>
+    </tr>
+    <tr>
+      <td>Class</td>
+      <td>Object-oriented programming</td>
+      <td>class Person {...}</td>
+    </tr>
+    <tr>
+      <td>Optional Chaining</td>
+      <td>Safe access to nested objects</td>
+      <td>user?.profile?.name</td>
+    </tr>
+    <tr>
+      <td>Nullish Coalescing</td>
+      <td>Default for null/undefined</td>
+      <td>val ?? "default"</td>
+    </tr>
+  </table>
+
+</body>
+</html>

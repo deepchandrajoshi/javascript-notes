@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Functions Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center; /* Center main heading */
+    }
+    h2 {
+      margin-top: 20px;
+      color: #27ae60;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚙️ JavaScript Functions Notes</h1>
+
+  <p>✅ Functions are reusable blocks of code that perform a task. They help keep code organized and modular.</p>
+
+  <h2>1. Function Declaration</h2>
+  <pre>
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+console.log(greet("John")); // Hello, John!
+  </pre>
+
+  <h2>2. Function Expression</h2>
+  <pre>
+const greet = function(name) {
+  return `Hello, ${name}!`;
+};
+
+console.log(greet("Alice")); // Hello, Alice!
+  </pre>
+
+  <h2>3. Arrow Functions (ES6)</h2>
+  <pre>
+const greet = (name) => `Hello, ${name}!`;
+
+console.log(greet("Bob")); // Hello, Bob!
+
+// Multiple parameters
+const add = (a, b) => a + b;
+console.log(add(5, 3)); // 8
+
+// No parameter
+const sayHi = () => console.log("Hi!");
+sayHi();
+  </pre>
+
+  <h2>4. Parameters and Arguments</h2>
+  <pre>
+function multiply(a, b = 1) { // default value
+  return a * b;
+}
+
+console.log(multiply(5, 2)); // 10
+console.log(multiply(4));    // 4 (b defaults to 1)
+  </pre>
+
+  <h2>5. Return Statement</h2>
+  <pre>
+function square(x) {
+  return x * x;
+}
+
+let result = square(6);
+console.log(result); // 36
+  </pre>
+
+  <h2>6. Anonymous Functions</h2>
+  <pre>
+setTimeout(function() {
+  console.log("Executed after 2 seconds");
+}, 2000);
+  </pre>
+
+  <h2>7. IIFE (Immediately Invoked Function Expression)</h2>
+  <pre>
+(function() {
+  console.log("IIFE executed!");
+})();
+  </pre>
+
+  <h2>8. Important Notes</h2>
+  <ul>
+    <li>Functions are first-class objects in JavaScript (can be stored in variables, passed as arguments, returned from other functions).</li>
+    <li>Arrow functions do not have their own <code>this</code> binding.</li>
+    <li>Use default parameters to handle missing arguments.</li>
+    <li>IIFE is useful for code encapsulation and avoiding global variables.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Type</th>
+      <th>Syntax</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Function Declaration</td>
+      <td>function name(params) {…}</td>
+      <td>Traditional way to define function</td>
+      <td>function greet(name) { return `Hi ${name}`; }</td>
+    </tr>
+    <tr>
+      <td>Function Expression</td>
+      <td>const name = function(params){…}</td>
+      <td>Function stored in a variable</td>
+      <td>const add = function(a,b){ return a+b; }</td>
+    </tr>
+    <tr>
+      <td>Arrow Function</td>
+      <td>const name = (params) => expression</td>
+      <td>Shorter syntax, no own 'this'</td>
+      <td>const square = x => x*x;</td>
+    </tr>
+    <tr>
+      <td>IIFE</td>
+      <td>(function(){…})();</td>
+      <td>Executed immediately after definition</td>
+      <td>(function(){ console.log("Hi"); })();</td>
+    </tr>
+  </table>
+
+</body>
+</html>

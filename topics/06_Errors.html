@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Errors Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center; /* Center main heading */
+    }
+    h2 {
+      margin-top: 20px;
+      color: #c0392b;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>❌ JavaScript Errors Notes</h1>
+
+  <p>✅ JavaScript errors occur when the code cannot be executed correctly. Understanding errors helps in debugging and writing better code.</p>
+
+  <h2>1. Common Types of Errors</h2>
+  <ul>
+    <li><strong>SyntaxError:</strong> Code violates JavaScript syntax rules.</li>
+    <li><strong>ReferenceError:</strong> Referring to a variable that does not exist.</li>
+    <li><strong>TypeError:</strong> Operation on wrong data type.</li>
+    <li><strong>RangeError:</strong> Number out of allowed range.</li>
+    <li><strong>URIError:</strong> Invalid URI handling (encodeURI/decodeURI).</li>
+    <li><strong>EvalError:</strong> Errors in <code>eval()</code> usage (rare in modern JS).</li>
+  </ul>
+
+  <h2>2. Examples of Errors</h2>
+  <pre>
+// SyntaxError
+// console.log("Hello) // Missing quote
+
+// ReferenceError
+console.log(x); // x is not defined
+
+// TypeError
+let num = 5;
+num.toUpperCase(); // num is number, not string
+
+// RangeError
+let arr = new Array(-5); // Invalid array length
+
+// URIError
+decodeURI("%"); // Malformed URI
+  </pre>
+
+  <h2>3. Handling Errors (try…catch)</h2>
+  <p>- Use <code>try…catch</code> to catch and handle errors gracefully.</p>
+  <pre>
+try {
+  let x = y; // y is not defined
+} catch (error) {
+  console.log("An error occurred:", error.message);
+}
+  </pre>
+
+  <h2>4. try…catch…finally</h2>
+  <pre>
+try {
+  console.log("Before error");
+  undefinedFunction(); // Throws ReferenceError
+} catch (error) {
+  console.log("Caught an error:", error);
+} finally {
+  console.log("This always runs, error or not");
+}
+  </pre>
+
+  <h2>5. Throwing Custom Errors</h2>
+  <pre>
+function checkAge(age) {
+  if(age < 18) {
+    throw new Error("Age must be 18 or above");
+  }
+  return "Access granted";
+}
+
+try {
+  console.log(checkAge(15));
+} catch(e) {
+  console.log("Error:", e.message);
+}
+  </pre>
+
+  <h2>6. Common Notes</h2>
+  <ul>
+    <li>Always use meaningful <code>throw new Error()</code> messages.</li>
+    <li><code>try…catch</code> is useful for code that may fail (API calls, parsing, user input).</li>
+    <li><code>finally</code> executes code no matter what (cleanup, logging).</li>
+    <li>Console messages help in debugging errors quickly.</li>
+  </ul>
+
+  <h2>✅ Quick Summary Table</h2>
+  <table>
+    <tr>
+      <th>Error Type</th>
+      <th>Cause</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>SyntaxError</td>
+      <td>Code violates JS syntax</td>
+      <td>console.log("Hello)</td>
+    </tr>
+    <tr>
+      <td>ReferenceError</td>
+      <td>Variable not defined</td>
+      <td>console.log(x)</td>
+    </tr>
+    <tr>
+      <td>TypeError</td>
+      <td>Wrong data type usage</td>
+      <td>5.toUpperCase()</td>
+    </tr>
+    <tr>
+      <td>RangeError</td>
+      <td>Number out of allowed range</td>
+      <td>new Array(-5)</td>
+    </tr>
+    <tr>
+      <td>URIError</td>
+      <td>Invalid URI handling</td>
+      <td>decodeURI("%")</td>
+    </tr>
+    <tr>
+      <td>EvalError</td>
+      <td>Incorrect use of eval()</td>
+      <td>eval("2 + 2") // only if misused</td>
+    </tr>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Variables Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #222;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    code {
+      font-family: monospace;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    .highlight {
+      background: #fffae6;
+      padding: 8px 12px;
+      border-left: 4px solid #ffc107;
+      margin: 15px 0;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📘 JavaScript Variables Notes</h1>
+  
+  <section>
+    <p>✅ <strong>Variables are Containers for Storing Data</strong></p>
+    <p>Variables hold data values that can be used and manipulated in a program.</p>
+    <p>In JavaScript, variables can be declared using <code>var</code>, <code>let</code>, or <code>const</code>.</p>
+
+    <h2>🟢 var, let, const Differences</h2>
+
+    <p><strong>🔹 var (Old way: 1995–2015)</strong></p>
+    <ul>
+      <li>Function-scoped (NOT block-scoped).</li>
+      <li>Can be re-declared and updated.</li>
+      <li>Hoisted → moved to the top but initialized as <code>undefined</code>.</li>
+      <li>Binds to <code>this</code> (can cause unexpected issues).</li>
+    </ul>
+    <p>👉 <em>Not recommended in modern JavaScript.</em></p>
+
+    <p><strong>🔹 let (ES6, 2015)</strong></p>
+    <ul>
+      <li>Block-scoped.</li>
+      <li>Can be updated but not re-declared in the same scope.</li>
+      <li>Hoisted but not initialized (Temporal Dead Zone).</li>
+      <li>Does not bind to <code>this</code>.</li>
+    </ul>
+    <p>👉 <em>Use when you need a mutable variable.</em></p>
+
+    <p><strong>🔹 const (ES6, 2015)</strong></p>
+    <ul>
+      <li>Block-scoped.</li>
+      <li>Must be initialized at the time of declaration.</li>
+      <li>Cannot be re-assigned, but objects/arrays declared with const can be mutated.</li>
+    </ul>
+    <p>👉 <em>Use for values that should never change.</em></p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>1. Scope (Where the variable is accessible)</h2>
+    <p>- <strong>var</strong> → function/global scope.<br>
+       - <strong>let</strong> &amp; <strong>const</strong> → block scope.</p>
+    <pre><code>function testScope() {
+  if (true) {
+    var a = 10;   // function scoped
+    let b = 20;   // block scoped
+    const c = 30; // block scoped
+  }
+
+  console.log(a); // ✅ 10
+  console.log(b); // ❌ ReferenceError
+  console.log(c); // ❌ ReferenceError
+}
+testScope();</code></pre>
+  </section>
+
+  <section>
+    <h2>2. Re-declaration</h2>
+    <p>- <strong>var</strong> → allowed.<br>
+       - <strong>let</strong> &amp; <strong>const</strong> → not allowed.</p>
+    <pre><code>var x = 10;
+var x = 20;  // ✅ allowed
+console.log(x); // 20
+
+let y = 30;
+// let y = 40; ❌ Error
+
+const z = 50;
+// const z = 60; ❌ Error</code></pre>
+  </section>
+
+  <section>
+    <h2>3. Re-assignment</h2>
+    <p>- <strong>var</strong> → allowed.<br>
+       - <strong>let</strong> → allowed.<br>
+       - <strong>const</strong> → not allowed.</p>
+    <pre><code>var name1 = "Deep";
+name1 = "Chandra"; // ✅
+
+let name2 = "Joshi";
+name2 = "Coder";   // ✅
+
+const name3 = "Developer";
+// name3 = "Engineer"; ❌ Error</code></pre>
+  </section>
+
+  <section>
+    <h2>4. Hoisting</h2>
+    <p>- <strong>var</strong> → hoisted as <code>undefined</code>.<br>
+       - <strong>let</strong> &amp; <strong>const</strong> → hoisted but in TDZ.</p>
+    <pre><code>console.log(a); // undefined
+var a = 10;
+
+console.log(b); // ❌ ReferenceError
+let b = 20;
+
+console.log(c); // ❌ ReferenceError
+const c = 30;</code></pre>
+  </section>
+
+  <section>
+    <h2>5. Binding with this</h2>
+    <p>- <strong>var</strong> → binds to <code>window</code>.<br>
+       - <strong>let</strong> &amp; <strong>const</strong> → don’t bind.</p>
+    <pre><code>var a = 10;
+let b = 20;
+const c = 30;
+
+console.log(window.a); // ✅ 10
+console.log(window.b); // ❌ undefined
+console.log(window.c); // ❌ undefined</code></pre>
+  </section>
+
+  <section>
+    <h2>6. Use Cases / Best Practices</h2>
+    <ul>
+      <li>Use <strong>const</strong> → default choice.</li>
+      <li>Use <strong>let</strong> → if value needs to change.</li>
+      <li>Avoid <strong>var</strong> → outdated and confusing.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>✅ Quick Summary</h2>
+    <table>
+      <tr>
+        <th>Feature</th>
+        <th>var</th>
+        <th>let</th>
+        <th>const</th>
+      </tr>
+      <tr>
+        <td>Scope</td>
+        <td>Function/global</td>
+        <td>Block</td>
+        <td>Block</td>
+      </tr>
+      <tr>
+        <td>Re-declare</td>
+        <td>✅ Allowed</td>
+        <td>❌ Not allowed</td>
+        <td>❌ Not allowed</td>
+      </tr>
+      <tr>
+        <td>Re-assign</td>
+        <td>✅ Allowed</td>
+        <td>✅ Allowed</td>
+        <td>❌ Not allowed</td>
+      </tr>
+      <tr>
+        <td>Hoisting</td>
+        <td>undefined</td>
+        <td>TDZ</td>
+        <td>TDZ</td>
+      </tr>
+      <tr>
+        <td>Bind to this</td>
+        <td>✅ Yes</td>
+        <td>❌ No</td>
+        <td>❌ No</td>
+      </tr>
+    </table>
+  </section>
+
+</body>
+</html>

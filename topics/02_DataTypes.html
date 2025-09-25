@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Data Types Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #222;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    code {
+      font-family: monospace;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    ul {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📘 JavaScript Data Types Notes</h1>
+  
+  <section>
+    <p>✅ <strong>Data Types define the type of values stored in variables.</strong></p>
+    <p>JavaScript is a <strong>dynamically typed language</strong> → You don’t need to declare the type of a variable explicitly. The type is determined automatically.</p>
+
+    <h2>🟢 Two Categories of Data Types</h2>
+    <ul>
+      <li><strong>Primitive (7 types)</strong> → Number, String, Boolean, Undefined, Null, BigInt, Symbol</li>
+      <li><strong>Non-Primitive (Reference types)</strong> → Object, Array, Function</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>1. Number</h2>
+    <p>- Represents both integers and floating-point numbers.</p>
+    <pre><code>let age = 25;        // integer
+let price = 99.99;   // float
+let infinity = Infinity;
+let notANum = NaN;   // Not a Number</code></pre>
+  </section>
+
+  <section>
+    <h2>2. String</h2>
+    <p>- Represents text, written inside quotes (<code>''</code>, <code>""</code>, <code>``</code>).</p>
+    <pre><code>let name = "Deep";
+let job = 'Developer';
+let intro = `Hello, my name is ${name}`; // template literal</code></pre>
+  </section>
+
+  <section>
+    <h2>3. Boolean</h2>
+    <p>- Represents logical values: <code>true</code> or <code>false</code>.</p>
+    <pre><code>let isActive = true;
+let isVerified = false;</code></pre>
+  </section>
+
+  <section>
+    <h2>4. Undefined</h2>
+    <p>- A variable declared but not assigned has the value <code>undefined</code>.</p>
+    <pre><code>let a;
+console.log(a); // undefined</code></pre>
+  </section>
+
+  <section>
+    <h2>5. Null</h2>
+    <p>- Explicitly represents an “empty” or “unknown” value.</p>
+    <pre><code>let b = null;
+console.log(b); // null</code></pre>
+  </section>
+
+  <section>
+    <h2>6. BigInt (ES2020)</h2>
+    <p>- Used for very large integers beyond <code>Number.MAX_SAFE_INTEGER</code>.</p>
+    <pre><code>let big = 123456789012345678901234567890n;
+console.log(big + 2n);</code></pre>
+  </section>
+
+  <section>
+    <h2>7. Symbol (ES6)</h2>
+    <p>- Used to create unique identifiers.</p>
+    <pre><code>let id1 = Symbol("id");
+let id2 = Symbol("id");
+console.log(id1 === id2); // false (always unique)</code></pre>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>🔹 Non-Primitive (Reference Types)</h2>
+
+    <h3>1. Object</h3>
+    <pre><code>let person = {
+  name: "Deep",
+  age: 25,
+  isDeveloper: true
+};
+console.log(person.name);</code></pre>
+
+    <h3>2. Array</h3>
+    <pre><code>let fruits = ["apple", "banana", "cherry"];
+console.log(fruits[1]); // banana</code></pre>
+
+    <h3>3. Function</h3>
+    <pre><code>function greet() {
+  return "Hello World";
+}
+console.log(greet());</code></pre>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>✅ Quick Summary</h2>
+    <table>
+      <tr>
+        <th>Category</th>
+        <th>Type</th>
+        <th>Description</th>
+        <th>Example</th>
+      </tr>
+      <tr>
+        <td rowspan="7">Primitive</td>
+        <td>Number</td>
+        <td>Integer / float</td>
+        <td><code>42, 3.14</code></td>
+      </tr>
+      <tr>
+        <td>String</td>
+        <td>Text</td>
+        <td><code>"Hello"</code></td>
+      </tr>
+      <tr>
+        <td>Boolean</td>
+        <td>true / false</td>
+        <td><code>true</code></td>
+      </tr>
+      <tr>
+        <td>Undefined</td>
+        <td>No value assigned</td>
+        <td><code>let a;</code></td>
+      </tr>
+      <tr>
+        <td>Null</td>
+        <td>Empty / unknown</td>
+        <td><code>null</code></td>
+      </tr>
+      <tr>
+        <td>BigInt</td>
+        <td>Large integers</td>
+        <td><code>123n</code></td>
+      </tr>
+      <tr>
+        <td>Symbol</td>
+        <td>Unique identifier</td>
+        <td><code>Symbol("id")</code></td>
+      </tr>
+      <tr>
+        <td rowspan="3">Non-Primitive</td>
+        <td>Object</td>
+        <td>Key-value pairs</td>
+        <td><code>{name: "Deep"}</code></td>
+      </tr>
+      <tr>
+        <td>Array</td>
+        <td>Ordered collection</td>
+        <td><code>[1, 2, 3]</code></td>
+      </tr>
+      <tr>
+        <td>Function</td>
+        <td>Reusable block</td>
+        <td><code>function() {}</code></td>
+      </tr>
+    </table>
+  </section>
+
+</body>
+</html>

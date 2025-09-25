@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Events Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #8e44ad;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚡ JavaScript Events Notes</h1>
+
+  <p>✅ Events are actions or occurrences that happen in the browser, like clicking, typing, or loading a page. JavaScript can respond to these events using event handlers.</p>
+
+  <h2>1. Event Types</h2>
+  <ul>
+    <li><strong>Mouse Events:</strong> click, dblclick, mouseover, mouseout, mousedown, mouseup</li>
+    <li><strong>Keyboard Events:</strong> keydown, keyup, keypress</li>
+    <li><strong>Form Events:</strong> submit, change, input, focus, blur</li>
+    <li><strong>Window Events:</strong> load, resize, scroll, unload</li>
+  </ul>
+
+  <h2>2. Inline Event Handling</h2>
+  <pre>
+<button onclick="alert('Button clicked!')">Click Me</button>
+  </pre>
+
+  <h2>3. Using addEventListener (Recommended)</h2>
+  <pre>
+// Select element
+const btn = document.querySelector("#btn");
+
+// Add click event
+btn.addEventListener("click", () => {
+  alert("Button clicked!");
+});
+
+// Mouseover event
+btn.addEventListener("mouseover", () => {
+  btn.style.backgroundColor = "yellow";
+});
+  </pre>
+
+  <h2>4. Event Object</h2>
+  <pre>
+const input = document.querySelector("#input");
+
+input.addEventListener("keydown", (event) => {
+  console.log("Key pressed:", event.key);
+  console.log("Key code:", event.code);
+});
+  </pre>
+
+  <h2>5. Event Propagation</h2>
+  <ul>
+    <li><strong>Bubbling:</strong> Event moves from inner element to outer elements.</li>
+    <li><strong>Capturing:</strong> Event moves from outer element to inner elements.</li>
+  </ul>
+  <pre>
+// Stop bubbling
+element.addEventListener("click", (e) => {
+  e.stopPropagation();
+});
+  </pre>
+
+  <h2>6. Prevent Default Action</h2>
+  <pre>
+const link = document.querySelector("a");
+
+link.addEventListener("click", (e) => {
+  e.preventDefault(); // prevents navigation
+  alert("Link click prevented!");
+});
+  </pre>
+
+  <h2>7. Important Notes</h2>
+  <ul>
+    <li>Use <code>addEventListener</code> to attach multiple events to the same element.</li>
+    <li>Event object provides information about the event, like <code>target</code>, <code>type</code>, <code>key</code>, etc.</li>
+    <li>Use <code>preventDefault()</code> to stop default behavior, like form submission or link navigation.</li>
+    <li>Use <code>stopPropagation()</code> to prevent event bubbling or capturing.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Event Type</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>click</td>
+      <td>Triggered when element is clicked</td>
+      <td>element.addEventListener("click", ()=>{})</td>
+    </tr>
+    <tr>
+      <td>mouseover</td>
+      <td>Triggered when mouse enters element</td>
+      <td>element.addEventListener("mouseover", ()=>{})</td>
+    </tr>
+    <tr>
+      <td>keydown</td>
+      <td>Triggered when a key is pressed</td>
+      <td>element.addEventListener("keydown", (e)=>{})</td>
+    </tr>
+    <tr>
+      <td>submit</td>
+      <td>Triggered when form is submitted</td>
+      <td>form.addEventListener("submit", (e)=>{})</td>
+    </tr>
+    <tr>
+      <td>load</td>
+      <td>Triggered when window/page finishes loading</td>
+      <td>window.addEventListener("load", ()=>{})</td>
+    </tr>
+    <tr>
+      <td>resize</td>
+      <td>Triggered when window is resized</td>
+      <td>window.addEventListener("resize", ()=>{})</td>
+    </tr>
+  </table>
+
+</body>
+</html>

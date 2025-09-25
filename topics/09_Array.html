@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Arrays Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center; /* Center main heading */
+    }
+    h2 {
+      margin-top: 20px;
+      color: #d35400;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 JavaScript Arrays Notes</h1>
+
+  <p>✅ Arrays are used to store multiple values in a single variable. They can hold any type of data and have many built-in methods for manipulation.</p>
+
+  <h2>1. Creating Arrays</h2>
+  <pre>
+// Using array literal
+let fruits = ["Apple", "Banana", "Mango"];
+
+// Using Array constructor
+let numbers = new Array(1, 2, 3, 4);
+
+// Empty array
+let emptyArr = [];
+  </pre>
+
+  <h2>2. Accessing & Modifying Elements</h2>
+  <pre>
+let fruits = ["Apple", "Banana", "Mango"];
+console.log(fruits[0]); // Apple
+
+fruits[1] = "Orange";   // Update element
+console.log(fruits);    // ["Apple", "Orange", "Mango"]
+  </pre>
+
+  <h2>3. Array Properties</h2>
+  <ul>
+    <li><code>length</code> → Number of elements</li>
+  </ul>
+  <pre>
+console.log(fruits.length); // 3
+  </pre>
+
+  <h2>4. Common Array Methods</h2>
+  <pre>
+// Add & remove elements
+fruits.push("Pineapple"); // Add at end
+fruits.pop();              // Remove from end
+fruits.unshift("Strawberry"); // Add at start
+fruits.shift();            // Remove from start
+
+// Searching
+console.log(fruits.indexOf("Mango")); // 2
+console.log(fruits.includes("Banana")); // true
+
+// Manipulation
+fruits.reverse();   // Reverse array
+fruits.sort();      // Sort array alphabetically
+
+// Slicing & Splicing
+let newFruits = fruits.slice(1,3); // Extract elements (does not modify original)
+fruits.splice(1,1,"Kiwi"); // Remove 1 element at index 1 and add "Kiwi"
+
+// Iteration
+fruits.forEach(fruit => console.log(fruit));
+  </pre>
+
+  <h2>5. Multi-dimensional Arrays</h2>
+  <pre>
+let matrix = [
+  [1, 2, 3],
+  [4, 5, 6],
+  [7, 8, 9]
+];
+
+console.log(matrix[1][2]); // 6
+  </pre>
+
+  <h2>6. Important Notes</h2>
+  <ul>
+    <li>Arrays are zero-indexed.</li>
+    <li>Arrays are objects in JavaScript.</li>
+    <li>Many array methods return new arrays; some modify the original array.</li>
+    <li>Use <code>Array.isArray()</code> to check if a variable is an array.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Category</th>
+      <th>Method / Property</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Properties</td>
+      <td>length</td>
+      <td>Number of elements</td>
+      <td>fruits.length → 3</td>
+    </tr>
+    <tr>
+      <td>Add/Remove</td>
+      <td>push, pop, unshift, shift</td>
+      <td>Add or remove elements</td>
+      <td>fruits.push("Mango")</td>
+    </tr>
+    <tr>
+      <td>Search</td>
+      <td>indexOf, includes</td>
+      <td>Search array</td>
+      <td>fruits.includes("Apple") → true</td>
+    </tr>
+    <tr>
+      <td>Manipulation</td>
+      <td>reverse, sort</td>
+      <td>Reverse / sort array</td>
+      <td>fruits.sort()</td>
+    </tr>
+    <tr>
+      <td>Extract/Modify</td>
+      <td>slice, splice</td>
+      <td>Extract or modify elements</td>
+      <td>fruits.slice(1,3)</td>
+    </tr>
+    <tr>
+      <td>Iteration</td>
+      <td>forEach, map, filter</td>
+      <td>Loop through array</td>
+      <td>fruits.forEach(fruit =&gt; console.log(fruit))</td>
+    </tr>
+  </table>
+
+</body>
+</html>

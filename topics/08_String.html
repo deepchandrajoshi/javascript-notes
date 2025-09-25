@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Strings Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center; /* Center main heading */
+    }
+    h2 {
+      margin-top: 20px;
+      color: #8e44ad;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>✏️ JavaScript Strings Notes</h1>
+
+  <p>✅ Strings are used to store and manipulate text in JavaScript. Strings are sequences of characters enclosed in single, double, or backticks (`). Backticks allow template literals.</p>
+
+  <h2>1. Creating Strings</h2>
+  <pre>
+let str1 = "Hello";      // double quotes
+let str2 = 'World';      // single quotes
+let str3 = `JavaScript`; // backticks (template literals)
+  </pre>
+
+  <h2>2. String Concatenation</h2>
+  <pre>
+let firstName = "John";
+let lastName = "Doe";
+
+let fullName = firstName + " " + lastName; // Using +
+console.log(fullName); // John Doe
+
+let template = `Hello ${firstName} ${lastName}`; // Using template literals
+console.log(template); // Hello John Doe
+  </pre>
+
+  <h2>3. String Properties</h2>
+  <ul>
+    <li><code>length</code> → Returns string length</li>
+  </ul>
+  <pre>
+let str = "Hello";
+console.log(str.length); // 5
+  </pre>
+
+  <h2>4. Common String Methods</h2>
+  <pre>
+// Changing case
+console.log(str.toUpperCase()); // HELLO
+console.log(str.toLowerCase()); // hello
+
+// Accessing characters
+console.log(str[0]); // H
+console.log(str.charAt(1)); // e
+
+// Searching
+console.log(str.indexOf("l"));   // 2
+console.log(str.lastIndexOf("l"));// 3
+console.log(str.includes("lo")); // true
+console.log(str.startsWith("He"));// true
+console.log(str.endsWith("lo"));  // true
+
+// Extracting
+console.log(str.slice(1, 4));   // ell
+console.log(str.substring(1, 4));// ell
+console.log(str.substr(1, 3));   // ell
+
+// Replacing
+console.log(str.replace("H", "J")); // Jello
+
+// Trimming
+let spaceStr = "  Hello  ";
+console.log(spaceStr.trim()); // "Hello"
+
+// Splitting & Joining
+let words = "I love JS";
+console.log(words.split(" ")); // ["I", "love", "JS"]
+  </pre>
+
+  <h2>5. Template Literals (ES6)</h2>
+  <pre>
+let name = "Alice";
+let age = 25;
+let message = `My name is ${name} and I am ${age} years old.`;
+console.log(message);
+// My name is Alice and I am 25 years old.
+  </pre>
+
+  <h2>6. Important Notes</h2>
+  <ul>
+    <li>Strings are immutable. Methods return new strings, they don’t modify the original.</li>
+    <li>Use template literals for multi-line strings and embedding variables.</li>
+    <li>Indexing starts at 0.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Category</th>
+      <th>Method / Property</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Properties</td>
+      <td>length</td>
+      <td>String length</td>
+      <td>"Hello".length → 5</td>
+    </tr>
+    <tr>
+      <td>Case</td>
+      <td>toUpperCase, toLowerCase</td>
+      <td>Change case</td>
+      <td>"Hi".toUpperCase() → "HI"</td>
+    </tr>
+    <tr>
+      <td>Access</td>
+      <td>charAt, [index]</td>
+      <td>Access characters</td>
+      <td>"Hello"[0] → "H"</td>
+    </tr>
+    <tr>
+      <td>Search</td>
+      <td>indexOf, lastIndexOf, includes, startsWith, endsWith</td>
+      <td>Search string</td>
+      <td>"Hello".includes("lo") → true</td>
+    </tr>
+    <tr>
+      <td>Extract</td>
+      <td>slice, substring, substr</td>
+      <td>Extract parts of string</td>
+      <td>"Hello".slice(1,4) → "ell"</td>
+    </tr>
+    <tr>
+      <td>Replace</td>
+      <td>replace</td>
+      <td>Replace substring</td>
+      <td>"Hello".replace("H","J") → "Jello"</td>
+    </tr>
+    <tr>
+      <td>Trim</td>
+      <td>trim</td>
+      <td>Remove whitespace</td>
+      <td>"  Hi  ".trim() → "Hi"</td>
+    </tr>
+    <tr>
+      <td>Split / Join</td>
+      <td>split</td>
+      <td>Convert string to array</td>
+      <td>"a b c".split(" ") → ["a","b","c"]</td>
+    </tr>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Closures Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #c0392b;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔒 JavaScript Closures Notes</h1>
+
+  <p>✅ A <strong>closure</strong> is a function that has access to variables from its outer function, even after the outer function has finished executing.</p>
+
+  <h2>1. How Closures Work</h2>
+  <pre>
+function outerFunction() {
+  let outerVar = "I am from outer function";
+
+  function innerFunction() {
+    console.log(outerVar);
+  }
+
+  return innerFunction;
+}
+
+const closureFunc = outerFunction();
+closureFunc(); // "I am from outer function"
+  </pre>
+
+  <h2>2. Key Points</h2>
+  <ul>
+    <li>Closures allow a function to access variables from its parent scope.</li>
+    <li>The inner function remembers the environment in which it was created.</li>
+    <li>Closures are useful for data privacy and creating private variables.</li>
+  </ul>
+
+  <h2>3. Example: Private Counter</h2>
+  <pre>
+function createCounter() {
+  let count = 0; // private variable
+
+  return function() {
+    count++;
+    console.log(count);
+  };
+}
+
+const counter = createCounter();
+counter(); // 1
+counter(); // 2
+counter(); // 3
+  </pre>
+
+  <h2>4. Closures with Parameters</h2>
+  <pre>
+function multiply(x) {
+  return function(y) {
+    return x * y;
+  };
+}
+
+const double = multiply(2);
+console.log(double(5)); // 10
+
+const triple = multiply(3);
+console.log(triple(5)); // 15
+  </pre>
+
+  <h2>5. Practical Uses of Closures</h2>
+  <ul>
+    <li>Creating private variables and functions</li>
+    <li>Callback functions in asynchronous code</li>
+    <li>Maintaining state in functional programming</li>
+    <li>Module pattern in JavaScript</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Concept</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Closure</td>
+      <td>Inner function remembers outer function variables</td>
+      <td>
+function outer() { let x=1; return ()=>x; }
+      </td>
+    </tr>
+    <tr>
+      <td>Private Variable</td>
+      <td>Variable inside closure inaccessible outside</td>
+      <td>
+function counter(){ let c=0; return ()=>c++; }
+      </td>
+    </tr>
+    <tr>
+      <td>Preserve State</td>
+      <td>Use closure to remember previous values</td>
+      <td>
+const add = sum(5); // sum retains previous value
+      </td>
+    </tr>
+  </table>
+
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript JSON Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #d35400;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>📄 JavaScript JSON Notes</h1>
+
+  <p>✅ JSON (JavaScript Object Notation) is a lightweight format to store and exchange data between client and server. It is easy to read and write for humans and machines.</p>
+
+  <h2>1. JSON Structure</h2>
+  <ul>
+    <li>Data is represented as key-value pairs.</li>
+    <li>Keys must be strings enclosed in double quotes.</li>
+    <li>Values can be: string, number, boolean, array, object, or null.</li>
+  </ul>
+  <pre>
+{
+  "name": "Alice",
+  "age": 25,
+  "isStudent": false,
+  "skills": ["JavaScript", "HTML", "CSS"],
+  "address": {
+    "city": "Paris",
+    "country": "France"
+  }
+}
+  </pre>
+
+  <h2>2. Converting JSON to JavaScript Object</h2>
+  <pre>
+const jsonString = '{"name":"Alice","age":25}';
+const obj = JSON.parse(jsonString);
+
+console.log(obj.name); // Alice
+console.log(obj.age);  // 25
+  </pre>
+
+  <h2>3. Converting JavaScript Object to JSON</h2>
+  <pre>
+const person = {
+  name: "Bob",
+  age: 30,
+  city: "London"
+};
+
+const jsonString = JSON.stringify(person);
+console.log(jsonString);
+// '{"name":"Bob","age":30,"city":"London"}'
+  </pre>
+
+  <h2>4. JSON Arrays</h2>
+  <pre>
+const jsonArray = '["Apple","Banana","Mango"]';
+const fruits = JSON.parse(jsonArray);
+console.log(fruits[0]); // Apple
+
+const arr = ["A","B","C"];
+const jsonArrString = JSON.stringify(arr);
+console.log(jsonArrString); // '["A","B","C"]'
+  </pre>
+
+  <h2>5. Important Notes</h2>
+  <ul>
+    <li>JSON keys must always be in double quotes.</li>
+    <li>JSON cannot store functions, undefined, or symbols.</li>
+    <li>Use <code>JSON.parse()</code> to convert JSON string to JavaScript object.</li>
+    <li>Use <code>JSON.stringify()</code> to convert JavaScript object/array to JSON string.</li>
+    <li>JSON is widely used for API data exchange in web development.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Action</th>
+      <th>Method</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>JSON string → Object</td>
+      <td>JSON.parse()</td>
+      <td>Convert JSON string to JS object</td>
+      <td>JSON.parse('{"name":"Alice"}')</td>
+    </tr>
+    <tr>
+      <td>Object → JSON string</td>
+      <td>JSON.stringify()</td>
+      <td>Convert JS object/array to JSON string</td>
+      <td>JSON.stringify({name:"Bob"})</td>
+    </tr>
+  </table>
+
+</body>
+</html>

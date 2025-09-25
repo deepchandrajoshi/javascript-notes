@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Dates Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center; /* Center the heading */
+    }
+    h2 {
+      margin-top: 20px;
+      color: #16a085;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <h1>📅 JavaScript Dates Notes</h1>
+  <p>✅ JavaScript provides the <code>Date</code> object to work with dates and times.</p>
+
+  <h2>Creating Dates</h2>
+  <ul>
+    <li><code>new Date()</code> → Current date and time.</li>
+    <li><code>new Date("2025-09-25")</code> → Specific date from string.</li>
+    <li><code>new Date(2025, 8, 25)</code> → Year, month (0-based), day.</li>
+    <li><code>new Date(2025, 8, 25, 14, 30, 0)</code> → Year, month, day, hour, minute, second.</li>
+    <li><code>Date.now()</code> → Milliseconds since Jan 1, 1970.</li>
+  </ul>
+
+  <pre>
+// Examples
+let now = new Date();
+console.log(now);
+
+let birthday = new Date("2000-08-18");
+console.log(birthday);
+
+let customDate = new Date(2025, 8, 25, 14, 30);
+console.log(customDate);
+
+let timestamp = Date.now();
+console.log(timestamp);
+  </pre>
+
+  <h2>Date Methods (Getters)</h2>
+  <ul>
+    <li><code>getFullYear()</code> → Year</li>
+    <li><code>getMonth()</code> → Month (0–11)</li>
+    <li><code>getDate()</code> → Day of the month (1–31)</li>
+    <li><code>getDay()</code> → Day of the week (0–6, Sunday=0)</li>
+    <li><code>getHours(), getMinutes(), getSeconds()</code></li>
+    <li><code>getTime()</code> → Timestamp (ms since 1970)</li>
+  </ul>
+
+  <pre>
+let d = new Date();
+console.log(d.getFullYear());  // 2025
+console.log(d.getMonth());     // 0 = Jan, 8 = Sep
+console.log(d.getDate());      // 25
+console.log(d.getDay());       // 4 (Thursday)
+console.log(d.getHours());     // Hours
+console.log(d.getTime());      // Timestamp
+  </pre>
+
+  <h2>Date Methods (Setters)</h2>
+  <ul>
+    <li><code>setFullYear(year)</code></li>
+    <li><code>setMonth(month)</code></li>
+    <li><code>setDate(day)</code></li>
+    <li><code>setHours(), setMinutes(), setSeconds()</code></li>
+  </ul>
+
+  <pre>
+let d2 = new Date();
+d2.setFullYear(2030);
+d2.setMonth(11);   // December
+d2.setDate(31);
+console.log(d2);
+  </pre>
+
+  <h2>Date Formatting</h2>
+  <ul>
+    <li><code>toDateString()</code> → "Thu Sep 25 2025"</li>
+    <li><code>toTimeString()</code> → "14:30:00 GMT+0530"</li>
+    <li><code>toISOString()</code> → "2025-09-25T09:00:00.000Z"</li>
+    <li><code>toLocaleDateString()</code> → Localized date</li>
+    <li><code>toLocaleTimeString()</code> → Localized time</li>
+  </ul>
+
+  <pre>
+let d3 = new Date();
+console.log(d3.toDateString());
+console.log(d3.toTimeString());
+console.log(d3.toISOString());
+console.log(d3.toLocaleDateString("en-IN"));
+console.log(d3.toLocaleTimeString("en-IN"));
+  </pre>
+
+  <h2>Important Notes</h2>
+  <ul>
+    <li>Months are <strong>0-based</strong> (0 = January, 11 = December).</li>
+    <li><code>Date.now()</code> is best for performance benchmarking (timestamps).</li>
+    <li>Use <code>toISOString()</code> for APIs (standard format).</li>
+    <li>Time zones may affect results.</li>
+  </ul>
+</body>
+</html>

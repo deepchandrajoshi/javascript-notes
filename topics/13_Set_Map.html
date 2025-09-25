@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Sets and Maps Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #34495e;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>🗂️ JavaScript Sets & Maps Notes</h1>
+
+  <p>✅ Sets and Maps are advanced JavaScript data structures for storing unique values or key-value pairs efficiently.</p>
+
+  <h2>1. Set</h2>
+  <pre>
+// Create a Set
+const numbers = new Set([1, 2, 3, 3, 4]);
+console.log(numbers); // Set(4) {1,2,3,4} → duplicates removed
+
+// Add & delete
+numbers.add(5);
+numbers.delete(2);
+
+// Check existence
+console.log(numbers.has(3)); // true
+
+// Size
+console.log(numbers.size); // 4
+
+// Iteration
+numbers.forEach(num => console.log(num));
+  </pre>
+
+  <h2>2. WeakSet</h2>
+  <pre>
+// Only stores objects, not primitive types
+let obj1 = {name:"Alice"};
+let obj2 = {name:"Bob"};
+
+const weakSet = new WeakSet([obj1]);
+weakSet.add(obj2);
+
+console.log(weakSet.has(obj1)); // true
+
+// WeakSets are not iterable
+// No size property
+  </pre>
+
+  <h2>3. Map</h2>
+  <pre>
+// Create a Map
+const user = new Map([
+  ["name", "Alice"],
+  ["age", 25]
+]);
+
+// Add & update
+user.set("city", "Paris");
+user.set("age", 26);
+
+// Get & check
+console.log(user.get("name")); // Alice
+console.log(user.has("city")); // true
+
+// Size
+console.log(user.size); // 3
+
+// Iteration
+for (let [key, value] of user) {
+  console.log(key, ":", value);
+}
+  </pre>
+
+  <h2>4. WeakMap</h2>
+  <pre>
+// Only allows objects as keys
+let objKey = {id:1};
+const weakMap = new WeakMap();
+
+weakMap.set(objKey, "Some Value");
+
+console.log(weakMap.get(objKey)); // Some Value
+console.log(weakMap.has(objKey)); // true
+
+// WeakMaps are not iterable
+// No size property
+  </pre>
+
+  <h2>5. Important Notes</h2>
+  <ul>
+    <li>Set → stores unique values; iterable; can use any data type.</li>
+    <li>WeakSet → only stores objects; not iterable; useful for memory optimization.</li>
+    <li>Map → stores key-value pairs; keys can be any type; iterable.</li>
+    <li>WeakMap → only allows objects as keys; not iterable; useful for private data.</li>
+    <li>WeakSet & WeakMap are garbage-collected when objects are removed from memory.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Data Structure</th>
+      <th>Key / Value</th>
+      <th>Iterable</th>
+      <th>Example Methods</th>
+    </tr>
+    <tr>
+      <td>Set</td>
+      <td>Values (unique)</td>
+      <td>Yes</td>
+      <td>add, delete, has, forEach</td>
+    </tr>
+    <tr>
+      <td>WeakSet</td>
+      <td>Objects only</td>
+      <td>No</td>
+      <td>add, delete, has</td>
+    </tr>
+    <tr>
+      <td>Map</td>
+      <td>Key-Value pairs</td>
+      <td>Yes</td>
+      <td>set, get, has, delete, forEach</td>
+    </tr>
+    <tr>
+      <td>WeakMap</td>
+      <td>Objects as keys</td>
+      <td>No</td>
+      <td>set, get, has, delete</td>
+    </tr>
+  </table>
+
+</body>
+</html>

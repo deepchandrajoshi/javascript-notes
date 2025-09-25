@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Storage Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #2980b9;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>💾 JavaScript LocalStorage & SessionStorage Notes</h1>
+
+  <p>✅ Web storage allows storing data in the browser for later use. JavaScript provides two main types:</p>
+
+  <h2>1. LocalStorage</h2>
+  <ul>
+    <li>Stores data with no expiration date.</li>
+    <li>Data persists even after the browser is closed.</li>
+    <li>Accessible only on the same domain.</li>
+  </ul>
+
+  <h3>LocalStorage Methods</h3>
+  <pre>
+// Set item
+localStorage.setItem("username", "Alice");
+
+// Get item
+const name = localStorage.getItem("username");
+console.log(name); // Alice
+
+// Remove item
+localStorage.removeItem("username");
+
+// Clear all items
+localStorage.clear();
+  </pre>
+
+  <h2>2. SessionStorage</h2>
+  <ul>
+    <li>Stores data for the duration of the page session.</li>
+    <li>Data is deleted when the browser tab is closed.</li>
+    <li>Accessible only on the same tab and domain.</li>
+  </ul>
+
+  <h3>SessionStorage Methods</h3>
+  <pre>
+// Set item
+sessionStorage.setItem("sessionName", "Bob");
+
+// Get item
+const sessionName = sessionStorage.getItem("sessionName");
+console.log(sessionName); // Bob
+
+// Remove item
+sessionStorage.removeItem("sessionName");
+
+// Clear all items
+sessionStorage.clear();
+  </pre>
+
+  <h2>3. Storing Objects & Arrays</h2>
+  <pre>
+// Objects/arrays must be converted to JSON string
+const user = {name:"Alice", age:25};
+localStorage.setItem("user", JSON.stringify(user));
+
+// Retrieve and convert back to object
+const retrievedUser = JSON.parse(localStorage.getItem("user"));
+console.log(retrievedUser.name); // Alice
+  </pre>
+
+  <h2>4. Key Differences</h2>
+  <table>
+    <tr>
+      <th>Feature</th>
+      <th>LocalStorage</th>
+      <th>SessionStorage</th>
+    </tr>
+    <tr>
+      <td>Storage Limit</td>
+      <td>5–10 MB</td>
+      <td>5–10 MB</td>
+    </tr>
+    <tr>
+      <td>Expiration</td>
+      <td>Never (persists)</td>
+      <td>When tab is closed</td>
+    </tr>
+    <tr>
+      <td>Scope</td>
+      <td>All tabs of the same domain</td>
+      <td>Only current tab</td>
+    </tr>
+    <tr>
+      <td>Use Case</td>
+      <td>Long-term data like user preferences</td>
+      <td>Temporary data like form progress</td>
+    </tr>
+  </table>
+
+  <h2>5. Important Notes</h2>
+  <ul>
+    <li>Both LocalStorage and SessionStorage store only strings.</li>
+    <li>Use <code>JSON.stringify()</code> and <code>JSON.parse()</code> for objects or arrays.</li>
+    <li>Do not store sensitive data like passwords in web storage.</li>
+    <li>Web storage is synchronous, so large data may block UI.</li>
+  </ul>
+
+</body>
+</html>

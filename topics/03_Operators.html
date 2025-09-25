@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Operators Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f9fc;
+      color: #222;
+      line-height: 1.6;
+      padding: 20px;
+    }
+    h1, h2 {
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
+    code {
+      font-family: monospace;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    ul {
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📘 JavaScript Operators Notes</h1>
+
+  <section>
+    <p>✅ <strong>Operators</strong> are special symbols used to perform operations on values and variables.</p>
+    <p>JavaScript supports different types of operators such as arithmetic, comparison, logical, assignment, string, and more.</p>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>1. Arithmetic Operators</h2>
+    <pre><code>let a = 10, b = 3;
+console.log(a + b);  // 13
+console.log(a - b);  // 7
+console.log(a * b);  // 30
+console.log(a / b);  // 3.33...
+console.log(a % b);  // 1
+console.log(a ** b); // 1000
+</code></pre>
+  </section>
+
+  <section>
+    <h2>2. Assignment Operators</h2>
+    <pre><code>let x = 10;
+x += 5; // 15
+x -= 3; // 12
+x *= 2; // 24
+x /= 4; // 6
+x %= 5; // 1
+x **= 3; // 1
+</code></pre>
+  </section>
+
+  <section>
+    <h2>3. String Operators</h2>
+    <p>- The <code>+</code> operator is used for concatenation, and <code>+=</code> can append strings.</p>
+    <pre><code>let firstName = "Deep";
+let lastName = "Joshi";
+let fullName = firstName + " " + lastName;
+console.log(fullName); // "Deep Joshi"
+
+let msg = "Hello";
+msg += " World!";
+console.log(msg); // "Hello World!"
+</code></pre>
+  </section>
+
+  <section>
+    <h2>4. Comparison Operators</h2>
+    <pre><code>let a = 5, b = "5", c = 10;
+console.log(a == b);   // true
+console.log(a === b);  // false
+console.log(a != c);   // true
+console.log(a !== b);  // true
+console.log(a > c);    // false
+console.log(a < c);    // true
+console.log(a >= 5);   // true
+console.log(c <= 5);   // false
+</code></pre>
+  </section>
+
+  <section>
+    <h2>5. Logical Operators</h2>
+    <pre><code>let x = true, y = false;
+console.log(x && y); // false
+console.log(x || y); // true
+console.log(!x);     // false
+</code></pre>
+  </section>
+
+  <section>
+    <h2>6. Increment / Decrement Operators</h2>
+    <pre><code>let num = 5;
+console.log(++num); // 6
+console.log(num++); // 6 (then num=7)
+console.log(--num); // 6
+console.log(num--); // 6 (then num=5)
+</code></pre>
+  </section>
+
+  <section>
+    <h2>7. Ternary Operator</h2>
+    <pre><code>let age = 18;
+let result = (age >= 18) ? "Adult" : "Minor";
+console.log(result); // Adult
+</code></pre>
+  </section>
+
+  <section>
+    <h2>8. typeof & instanceof Operators</h2>
+    <pre><code>console.log(typeof 123);      // "number"
+console.log(typeof "hello");  // "string"
+console.log(typeof true);     // "boolean"
+console.log(typeof {});       // "object"
+console.log(typeof null);     // "object"
+console.log(typeof undefined);// "undefined"
+
+let arr = [1,2,3];
+console.log(arr instanceof Array); // true
+</code></pre>
+  </section>
+
+  <section>
+    <h2>9. Operator Precedence</h2>
+    <p>- Determines the order in which operators are executed.</p>
+    <pre><code>console.log(10 + 5 * 2); // 20 (multiplication before addition)
+console.log((10 + 5) * 2); // 30 (parentheses first)</code></pre>
+
+    <p>👉 Some common precedence levels:</p>
+    <ul>
+      <li><code>()</code> → Parentheses (highest)</li>
+      <li><code>**, *, /, %</code> → Multiplication, Division, Remainder, Exponent</li>
+      <li><code>+, -</code> → Addition, Subtraction</li>
+      <li><code>&lt;, &gt;, &lt;=, &gt;=</code> → Comparison</li>
+      <li><code>==, ===, !=, !==</code> → Equality</li>
+      <li><code>&&</code> → Logical AND</li>
+      <li><code>||</code> → Logical OR</li>
+      <li><code>=, +=, -= ...</code> → Assignment (lowest)</li>
+    </ul>
+  </section>
+
+  <hr>
+
+  <section>
+    <h2>✅ Quick Summary</h2>
+    <table>
+      <tr>
+        <th>Type</th>
+        <th>Operators</th>
+        <th>Example</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td>Arithmetic</td>
+        <td>+, -, *, /, %, **</td>
+        <td>10 % 3</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>Assignment</td>
+        <td>=, +=, -=, *=, /=, %=, **=</td>
+        <td>x += 5</td>
+        <td>x = x+5</td>
+      </tr>
+      <tr>
+        <td>String</td>
+        <td>+, +=</td>
+        <td>"Hi" + " JS"</td>
+        <td>"Hi JS"</td>
+      </tr>
+      <tr>
+        <td>Comparison</td>
+        <td>==, ===, !=, !==, >, <, >=, <=</td>
+        <td>5 === "5"</td>
+        <td>false</td>
+      </tr>
+      <tr>
+        <td>Logical</td>
+        <td>&&, ||, !</td>
+        <td>true || false</td>
+        <td>true</td>
+      </tr>
+      <tr>
+        <td>Increment/Decrement</td>
+        <td>++, --</td>
+        <td>let i=5; i++</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td>Ternary</td>
+        <td>? :</td>
+        <td>(age&gt;18)? "Adult":"Minor"</td>
+        <td>"Adult"</td>
+      </tr>
+      <tr>
+        <td>Type Checking</td>
+        <td>typeof, instanceof</td>
+        <td>typeof "Hi"</td>
+        <td>"string"</td>
+      </tr>
+      <tr>
+        <td>Precedence</td>
+        <td>() > ** > * / % > + - > &lt; &gt; >= <= > == === != !== > && > || > =</td>
+        <td>(10+5)*2</td>
+        <td>30</td>
+      </tr>
+    </table>
+  </section>
+
+</body>
+</html>

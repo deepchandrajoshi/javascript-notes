@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f8fb;
+      color: #333;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 250px;
+      height: 100%;
+      background: #2c3e50;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .sidebar h2 {
+      color: #ecf0f1;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .sidebar a {
+      display: block;
+      color: #ecf0f1;
+      text-decoration: none;
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 4px;
+      transition: 0.2s;
+    }
+    .sidebar a:hover {
+      background: #34495e;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 270px;
+      padding: 20px;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #16a085;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+    hr {
+      margin: 30px 0;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sidebar">
+    <h2>JS Notes</h2>
+    <a href="#variables">Variables</a>
+    <a href="#datatypes">Data Types</a>
+    <a href="#operators">Operators</a>
+    <a href="#typeconversion">Type Conversion</a>
+    <a href="#math">Math</a>
+    <a href="#date">Date</a>
+    <a href="#strings">Strings</a>
+    <a href="#arrays">Arrays</a>
+    <a href="#objects">Objects</a>
+    <a href="#functions">Functions</a>
+    <a href="#loops">Loops</a>
+    <a href="#conditionals">Conditionals</a>
+    <a href="#setmap">Set/Map/WeakMap/WeakSet</a>
+    <a href="#dom">DOM Manipulation</a>
+    <a href="#events">Events</a>
+    <a href="#json">JSON</a>
+    <a href="#es6">ES6+ Features</a>
+    <a href="#closures">Closures</a>
+    <a href="#async">Async Basics</a>
+    <a href="#storage">LocalStorage & SessionStorage</a>
+    <a href="#errors">Error Handling</a>
+    <a href="#modules">Modules</a>
+  </div>
+
+  <div class="main">
+
+    <!-- VARIABLES -->
+    <section id="variables">
+      <h1>📘 JavaScript Variables</h1>
+      <p>✅ Variables are containers for storing data...</p>
+      <pre>
+// Example:
+const accountId = 144553;
+let accountEmail = "hitesh@google.com";
+var accountPassword = "12345";
+      </pre>
+      <hr>
+    </section>
+
+    <!-- DATATYPES -->
+    <section id="datatypes">
+      <h1>📊 JavaScript Data Types</h1>
+      <p>✅ JavaScript has primitive and non-primitive data types...</p>
+      <pre>
+let name = "Alice"; // string
+let age = 25;       // number
+let isStudent = true; // boolean
+let hobby = null;     // null
+let value;            // undefined
+let obj = {a:1};     // object
+      </pre>
+      <hr>
+    </section>
+
+    <!-- OPERATORS -->
+    <section id="operators">
+      <h1>⚡ JavaScript Operators</h1>
+      <p>✅ Operators perform operations on variables and values...</p>
+      <pre>
+let a = 10, b = 5;
+console.log(a + b); // 15
+console.log(a > b); // true
+      </pre>
+      <hr>
+    </section>
+
+    <!-- TYPE CONVERSION -->
+    <section id="typeconversion">
+      <h1>🔄 JavaScript Type Conversion</h1>
+      <p>✅ Explicit and implicit type conversions in JavaScript.</p>
+      <pre>
+let num = 123;
+let str = String(num); // "123"
+let n = Number("456"); // 456
+let bool = Boolean(0); // false
+      </pre>
+      <hr>
+    </section>
+
+    <!-- MATH -->
+    <section id="math">
+      <h1>➗ JavaScript Math</h1>
+      <pre>
+console.log(Math.PI);
+console.log(Math.round(4.7));
+console.log(Math.random());
+      </pre>
+      <hr>
+    </section>
+
+    <!-- DATE -->
+    <section id="date">
+      <h1>📅 JavaScript Date</h1>
+      <pre>
+const today = new Date();
+console.log(today);
+console.log(today.getFullYear());
+      </pre>
+      <hr>
+    </section>
+
+    <!-- STRINGS -->
+    <section id="strings">
+      <h1>📝 JavaScript Strings</h1>
+      <pre>
+let name = "Alice";
+console.log(name.length);
+console.log(name.toUpperCase());
+console.log(name.includes("lic"));
+      </pre>
+      <hr>
+    </section>
+
+    <!-- ARRAYS -->
+    <section id="arrays">
+      <h1>📂 JavaScript Arrays</h1>
+      <pre>
+let numbers = [1,2,3];
+numbers.push(4);
+numbers.pop();
+console.log(numbers[0]);
+      </pre>
+      <hr>
+    </section>
+
+    <!-- OBJECTS -->
+    <section id="objects">
+      <h1>📦 JavaScript Objects</h1>
+      <pre>
+let person = {name:"Alice", age:25};
+console.log(person.name);
+person.age = 26;
+      </pre>
+      <hr>
+    </section>
+
+    <!-- FUNCTIONS -->
+    <section id="functions">
+      <h1>🔧 JavaScript Functions</h1>
+      <pre>
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+console.log(greet("Alice"));
+      </pre>
+      <hr>
+    </section>
+
+    <!-- LOOPS -->
+    <section id="loops">
+      <h1>🔁 JavaScript Loops</h1>
+      <pre>
+for(let i=0;i<5;i++){
+  console.log(i);
+}
+let j=0;
+while(j<5){ console.log(j); j++; }
+      </pre>
+      <hr>
+    </section>
+
+    <!-- CONDITIONALS -->
+    <section id="conditionals">
+      <h1>❓ JavaScript Conditionals</h1>
+      <pre>
+let age = 20;
+if(age >= 18){
+  console.log("Adult");
+}else{
+  console.log("Minor");
+}
+      </pre>
+      <hr>
+    </section>
+
+    <!-- SET / MAP / WEAKMAP / WEAKSET -->
+    <section id="setmap">
+      <h1>🔹 Set, Map, WeakMap, WeakSet</h1>
+      <pre>
+// Set example
+let mySet = new Set([1,2,3]);
+mySet.add(4);
+
+// Map example
+let myMap = new Map();
+myMap.set('a',1);
+myMap.get('a');
+      </pre>
+      <hr>
+    </section>
+
+    <!-- DOM MANIPULATION -->
+    <section id="dom">
+      <h1>🌐 DOM Manipulation</h1>
+      <pre>
+const h1 = document.querySelector("h1");
+h1.textContent = "Hello World";
+      </pre>
+      <hr>
+    </section>
+
+    <!-- EVENTS -->
+    <section id="events">
+      <h1>🖱️ JavaScript Events</h1>
+      <pre>
+document.querySelector("button").addEventListener("click", () => {
+  alert("Button clicked!");
+});
+      </pre>
+      <hr>
+    </section>
+
+    <!-- JSON -->
+    <section id="json">
+      <h1>📦 JSON</h1>
+      <pre>
+const user = {name:"Alice", age:25};
+const str = JSON.stringify(user);
+const obj = JSON.parse(str);
+      </pre>
+      <hr>
+    </section>
+
+    <!-- ES6+ FEATURES -->
+    <section id="es6">
+      <h1>🚀 ES6+ Features</h1>
+      <pre>
+let x = 10; const y = 20;
+let sum = (a,b) => a+b;
+let {name, age} = {name:"Alice", age:25};
+      </pre>
+      <hr>
+    </section>
+
+    <!-- CLOSURES -->
+    <section id="closures">
+      <h1>🔐 JavaScript Closures</h1>
+      <pre>
+function outer(){
+  let count=0;
+  return function(){
+    count++;
+    console.log(count);
+  }
+}
+const counter = outer();
+counter(); // 1
+counter(); // 2
+      </pre>
+      <hr>
+    </section>
+
+    <!-- ASYNC BASICS -->
+    <section id="async">
+      <h1>⏳ JavaScript Async Basics</h1>
+      <pre>
+// Callbacks, Promises, Async/Await examples
+      </pre>
+      <hr>
+    </section>
+
+    <!-- LOCALSTORAGE & SESSIONSTORAGE -->
+    <section id="storage">
+      <h1>💾 LocalStorage & SessionStorage</h1>
+      <pre>
+// Example:
+localStorage.setItem("username","Alice");
+const name = localStorage.getItem("username");
+      </pre>
+      <hr>
+    </section>
+
+    <!-- ERROR HANDLING -->
+    <section id="errors">
+      <h1>⚠️ Error Handling</h1>
+      <pre>
+try {
+  let result = riskyFunction();
+} catch(e) {
+  console.log(e.message);
+} finally {
+  console.log("Done");
+}
+      </pre>
+      <hr>
+    </section>
+
+    <!-- MODULES -->
+    <section id="modules">
+      <h1>📦 Modules & Imports/Exports</h1>
+      <pre>
+export const PI=3.14;
+export default function multiply(a,b){ return a*b; }
+import {PI} from './utils.js';
+import multiply from './calculator.js';
+      </pre>
+      <hr>
+    </section>
+
+  </div>
+
+</body>
+</html>

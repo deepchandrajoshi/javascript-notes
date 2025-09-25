@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript DOM Manipulation Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #2980b9;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>🖥️ JavaScript DOM Manipulation Notes</h1>
+
+  <p>✅ The DOM (Document Object Model) represents the HTML structure of a web page. JavaScript can interact with the DOM to dynamically update content, styles, and structure.</p>
+
+  <h2>1. Selecting Elements</h2>
+  <pre>
+// By ID
+const title = document.getElementById("main-title");
+
+// By Class
+const items = document.getElementsByClassName("list-item");
+
+// By Tag
+const divs = document.getElementsByTagName("div");
+
+// Using querySelector / querySelectorAll
+const firstItem = document.querySelector(".list-item");
+const allItems = document.querySelectorAll(".list-item");
+  </pre>
+
+  <h2>2. Manipulating Elements</h2>
+  <pre>
+// Change content
+title.textContent = "New Title";
+title.innerHTML = "<em>Updated Title</em>";
+
+// Change styles
+title.style.color = "red";
+title.style.fontSize = "24px";
+
+// Add / remove classes
+title.classList.add("highlight");
+title.classList.remove("highlight");
+
+// Add / remove elements
+const newItem = document.createElement("li");
+newItem.textContent = "New Item";
+document.querySelector("ul").appendChild(newItem);
+
+// Remove element
+document.querySelector("ul").removeChild(newItem);
+  </pre>
+
+  <h2>3. Handling Events</h2>
+  <pre>
+// Inline event (not recommended)
+<button onclick="alert('Clicked!')">Click Me</button>
+
+// Using addEventListener (preferred)
+const button = document.querySelector("#btn");
+button.addEventListener("click", () => {
+  alert("Button clicked!");
+});
+
+// Common events: click, mouseover, keydown, submit, input
+document.addEventListener("keydown", (e) => console.log("Key pressed:", e.key));
+  </pre>
+
+  <h2>4. Traversing the DOM</h2>
+  <pre>
+const list = document.querySelector("ul");
+
+// Parent element
+console.log(list.parentElement);
+
+// Children elements
+console.log(list.children);
+
+// Next / Previous sibling
+console.log(list.nextElementSibling);
+console.log(list.previousElementSibling);
+  </pre>
+
+  <h2>5. Important Notes</h2>
+  <ul>
+    <li>Use <code>querySelector</code> for single element and <code>querySelectorAll</code> for multiple elements.</li>
+    <li>Changes to <code>textContent</code> only affect text, <code>innerHTML</code> can include HTML tags.</li>
+    <li>Always use <code>addEventListener</code> instead of inline event attributes.</li>
+    <li>DOM manipulation can affect performance; batch changes if possible.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Action</th>
+      <th>Method / Property</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Select by ID</td>
+      <td>document.getElementById()</td>
+      <td>Get element by ID</td>
+      <td>document.getElementById("main-title")</td>
+    </tr>
+    <tr>
+      <td>Select by Class</td>
+      <td>document.getElementsByClassName()</td>
+      <td>Get elements by class</td>
+      <td>document.getElementsByClassName("list-item")</td>
+    </tr>
+    <tr>
+      <td>Select by CSS</td>
+      <td>querySelector / querySelectorAll</td>
+      <td>Select using CSS selector</td>
+      <td>document.querySelector(".list-item")</td>
+    </tr>
+    <tr>
+      <td>Change Text</td>
+      <td>textContent / innerHTML</td>
+      <td>Update element content</td>
+      <td>title.textContent = "Hello"</td>
+    </tr>
+    <tr>
+      <td>Change Style</td>
+      <td>element.style.property</td>
+      <td>Modify CSS styles</td>
+      <td>title.style.color = "red"</td>
+    </tr>
+    <tr>
+      <td>Add / Remove Class</td>
+      <td>classList.add / remove</td>
+      <td>Modify CSS classes</td>
+      <td>title.classList.add("highlight")</td>
+    </tr>
+    <tr>
+      <td>Events</td>
+      <td>addEventListener</td>
+      <td>Listen for events</td>
+      <td>button.addEventListener("click", ()=>{})</td>
+    </tr>
+    <tr>
+      <td>Create Element</td>
+      <td>document.createElement()</td>
+      <td>Create a new DOM element</td>
+      <td>document.createElement("li")</td>
+    </tr>
+    <tr>
+      <td>Append / Remove</td>
+      <td>appendChild / removeChild</td>
+      <td>Add or remove elements</td>
+      <td>ul.appendChild(newItem)</td>
+    </tr>
+  </table>
+
+</body>
+</html>

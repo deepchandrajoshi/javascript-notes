@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Error Handling Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #e67e22;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>⚠️ JavaScript Error Handling Notes</h1>
+
+  <p>✅ Error handling in JavaScript allows you to manage runtime errors gracefully and prevent your program from crashing.</p>
+
+  <h2>1. try...catch</h2>
+  <pre>
+try {
+  // Code that may throw an error
+  let result = riskyFunction();
+  console.log(result);
+} catch(error) {
+  // Handle the error
+  console.log("Error caught:", error.message);
+}
+  </pre>
+
+  <h2>2. finally</h2>
+  <p>The <code>finally</code> block executes whether an error occurred or not:</p>
+  <pre>
+try {
+  console.log("Try block running");
+  // throw new Error("Oops!");
+} catch(e) {
+  console.log("Caught:", e.message);
+} finally {
+  console.log("Finally block always runs");
+}
+
+// Output:
+// Try block running
+// Finally block always runs
+  </pre>
+
+  <h2>3. throw</h2>
+  <p>You can manually throw errors using <code>throw</code>:</p>
+  <pre>
+function divide(a, b) {
+  if(b === 0) {
+    throw new Error("Division by zero is not allowed!");
+  }
+  return a / b;
+}
+
+try {
+  console.log(divide(10, 0));
+} catch(e) {
+  console.log("Error:", e.message);
+}
+  </pre>
+
+  <h2>4. Common JavaScript Error Types</h2>
+  <table>
+    <tr>
+      <th>Error Type</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>ReferenceError</td>
+      <td>Accessing an undefined variable</td>
+      <td>console.log(x); // x not defined</td>
+    </tr>
+    <tr>
+      <td>TypeError</td>
+      <td>Invalid operation on a value type</td>
+      <td>null.f();</td>
+    </tr>
+    <tr>
+      <td>SyntaxError</td>
+      <td>Incorrect code syntax</td>
+      <td>eval("let a = )");</td>
+    </tr>
+    <tr>
+      <td>RangeError</td>
+      <td>Number out of allowable range</td>
+      <td>new Array(-1);</td>
+    </tr>
+    <tr>
+      <td>URIError</td>
+      <td>Invalid URI handling</td>
+      <td>decodeURIComponent("%");</td>
+    </tr>
+  </table>
+
+  <h2>5. Nested try...catch</h2>
+  <pre>
+try {
+  try {
+    throw new Error("Inner error");
+  } catch(inner) {
+    console.log("Caught inner:", inner.message);
+    throw inner; // rethrow
+  }
+} catch(outer) {
+  console.log("Caught outer:", outer.message);
+}
+  </pre>
+
+  <h2>6. Important Notes</h2>
+  <ul>
+    <li>Always handle potential errors in critical code.</li>
+    <li>Use <code>finally</code> for cleanup tasks like closing connections.</li>
+    <li>Custom errors can be created using <code>throw new Error("message")</code>.</li>
+    <li>Use <code>error.message</code> or <code>error.name</code> to inspect errors.</li>
+  </ul>
+
+</body>
+</html>

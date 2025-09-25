@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Math Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center; /* Center main heading */
+    }
+    h2 {
+      margin-top: 20px;
+      color: #16a085;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧮 JavaScript Math Notes</h1>
+
+  <p>✅ JavaScript provides the built-in <code>Math</code> object to perform mathematical operations. It includes constants, methods for calculations, rounding, min/max, random numbers, etc.</p>
+
+  <h2>1. Math Constants</h2>
+  <ul>
+    <li><code>Math.PI</code> → 3.14159…</li>
+    <li><code>Math.E</code> → Euler’s number (≈2.718)</li>
+    <li><code>Math.LN2</code> → Natural log of 2</li>
+    <li><code>Math.LN10</code> → Natural log of 10</li>
+    <li><code>Math.SQRT2</code> → Square root of 2</li>
+    <li><code>Math.SQRT1_2</code> → Square root of 1/2</li>
+  </ul>
+
+  <pre>
+console.log(Math.PI);     // 3.141592653589793
+console.log(Math.E);      // 2.718281828459045
+console.log(Math.SQRT2);  // 1.4142135623730951
+  </pre>
+
+  <h2>2. Rounding Methods</h2>
+  <pre>
+let num = 4.7;
+console.log(Math.round(num));   // 5 (nearest integer)
+console.log(Math.floor(num));   // 4 (round down)
+console.log(Math.ceil(num));    // 5 (round up)
+console.log(Math.trunc(num));   // 4 (remove decimal part)
+  </pre>
+
+  <h2>3. Min & Max</h2>
+  <pre>
+console.log(Math.min(10, 5, 20)); // 5
+console.log(Math.max(10, 5, 20)); // 20
+  </pre>
+
+  <h2>4. Absolute & Power</h2>
+  <pre>
+console.log(Math.abs(-10));   // 10
+console.log(Math.pow(2, 3));  // 8 (2^3)
+console.log(Math.sqrt(16));   // 4
+console.log(Math.cbrt(27));   // 3 (cube root)
+  </pre>
+
+  <h2>5. Logarithms & Exponentials</h2>
+  <pre>
+console.log(Math.log(10));     // Natural log
+console.log(Math.log2(8));     // 3
+console.log(Math.log10(100));  // 2
+console.log(Math.exp(2));      // e^2 ≈ 7.389
+  </pre>
+
+  <h2>6. Trigonometry</h2>
+  <pre>
+console.log(Math.sin(Math.PI / 2)); // 1
+console.log(Math.cos(0));           // 1
+console.log(Math.tan(Math.PI / 4)); // 1
+console.log(Math.asin(1));          // π/2
+console.log(Math.acos(0));          // π/2
+console.log(Math.atan(1));          // π/4
+  </pre>
+
+  <h2>7. Random Numbers</h2>
+  <pre>
+console.log(Math.random());      // 0 ≤ x < 1
+console.log(Math.floor(Math.random() * 10) + 1); // 1 ≤ x ≤ 10 (random integer)
+  </pre>
+
+  <h2>8. Other Useful Methods</h2>
+  <pre>
+console.log(Math.sign(-5));    // -1 (negative)
+console.log(Math.sign(0));     // 0
+console.log(Math.sign(10));    // 1
+console.log(Math.fround(1.23456789)); // 32-bit float approximation
+console.log(Math.clz32(1));   // Leading zeros in 32-bit binary
+  </pre>
+
+  <h2>✅ Quick Summary Table</h2>
+  <table>
+    <tr>
+      <th>Category</th>
+      <th>Method / Property</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Constants</td>
+      <td>PI, E, SQRT2</td>
+      <td>Mathematical constants</td>
+      <td>Math.PI → 3.14159</td>
+    </tr>
+    <tr>
+      <td>Rounding</td>
+      <td>round, floor, ceil, trunc</td>
+      <td>Round numbers</td>
+      <td>Math.round(4.7) → 5</td>
+    </tr>
+    <tr>
+      <td>Min / Max</td>
+      <td>min, max</td>
+      <td>Get smallest/largest</td>
+      <td>Math.min(5,10) → 5</td>
+    </tr>
+    <tr>
+      <td>Power / Roots</td>
+      <td>pow, sqrt, cbrt</td>
+      <td>Exponentiation & roots</td>
+      <td>Math.sqrt(16) → 4</td>
+    </tr>
+    <tr>
+      <td>Logs / Exp</td>
+      <td>log, log2, log10, exp</td>
+      <td>Logarithms & exponentials</td>
+      <td>Math.log10(100) → 2</td>
+    </tr>
+    <tr>
+      <td>Trigonometry</td>
+      <td>sin, cos, tan, asin, acos, atan</td>
+      <td>Trigonometric functions</td>
+      <td>Math.sin(Math.PI/2) → 1</td>
+    </tr>
+    <tr>
+      <td>Random</td>
+      <td>random</td>
+      <td>Random number 0–1</td>
+      <td>Math.random()</td>
+    </tr>
+    <tr>
+      <td>Other</td>
+      <td>sign, fround, clz32</td>
+      <td>Miscellaneous</td>
+      <td>Math.sign(-5) → -1</td>
+    </tr>
+  </table>
+</body>
+</html>

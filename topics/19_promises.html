@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Async Basics Notes</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 20px;
+      background: #f4f8fb;
+      color: #333;
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+    }
+    h2 {
+      margin-top: 20px;
+      color: #16a085;
+    }
+    pre {
+      background: #272822;
+      color: #f8f8f2;
+      padding: 12px;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    ul {
+      margin-left: 20px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      background: #fff;
+    }
+    th, td {
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+    th {
+      background: #e3e7ed;
+    }
+  </style>
+</head>
+<body>
+  <h1>⏳ JavaScript Async Basics Notes</h1>
+
+  <p>✅ JavaScript is single-threaded, meaning it executes code line by line. Asynchronous programming allows code to run in the background without blocking the main thread.</p>
+
+  <h2>1. Callbacks</h2>
+  <pre>
+// A callback is a function passed as an argument
+function fetchData(callback) {
+  setTimeout(() => {
+    console.log("Data fetched!");
+    callback();
+  }, 2000);
+}
+
+function processData() {
+  console.log("Processing data...");
+}
+
+fetchData(processData);
+// Output after 2 sec:
+// Data fetched!
+// Processing data...
+  </pre>
+
+  <h2>2. Callback Problems</h2>
+  <ul>
+    <li>Callback Hell: nested callbacks become hard to read and maintain</li>
+    <li>Difficult error handling</li>
+  </ul>
+  <pre>
+doSomething(function(a){
+  doSomethingElse(a, function(b){
+    doThirdThing(b, function(c){
+      console.log("Done");
+    });
+  });
+});
+  </pre>
+
+  <h2>3. Promises</h2>
+  <pre>
+// Promise represents a value in the future
+const promise = new Promise((resolve, reject) => {
+  let success = true;
+  setTimeout(() => {
+    if(success) resolve("Data fetched!");
+    else reject("Error occurred!");
+  }, 2000);
+});
+
+promise
+  .then(result => console.log(result))
+  .catch(error => console.log(error));
+  </pre>
+
+  <h2>4. Promise States</h2>
+  <ul>
+    <li><strong>Pending:</strong> initial state</li>
+    <li><strong>Fulfilled:</strong> operation completed successfully</li>
+    <li><strong>Rejected:</strong> operation failed</li>
+  </ul>
+
+  <h2>5. Chaining Promises</h2>
+  <pre>
+function fetchData() {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => resolve(5), 1000);
+  });
+}
+
+fetchData()
+  .then(result => result * 2)
+  .then(result => result + 3)
+  .then(final => console.log(final)); // 13
+  </pre>
+
+  <h2>6. Async / Await</h2>
+  <pre>
+async function getData() {
+  try {
+    const result = await fetchData(); // waits for promise
+    console.log("Result:", result);
+  } catch(err) {
+    console.log("Error:", err);
+  }
+}
+
+getData();
+  </pre>
+
+  <h2>7. Important Notes</h2>
+  <ul>
+    <li>Callbacks are basic way of handling async tasks, but can lead to "callback hell".</li>
+    <li>Promises provide a cleaner syntax and better error handling.</li>
+    <li>Async/Await allows writing asynchronous code in a synchronous style.</li>
+    <li>Always handle errors with <code>catch()</code> or <code>try/catch</code>.</li>
+  </ul>
+
+  <h2>✅ Quick Reference Table</h2>
+  <table>
+    <tr>
+      <th>Concept</th>
+      <th>Description</th>
+      <th>Example</th>
+    </tr>
+    <tr>
+      <td>Callback</td>
+      <td>Function passed as argument</td>
+      <td>fetchData(()=>console.log("Done"))</td>
+    </tr>
+    <tr>
+      <td>Promise</td>
+      <td>Represents future value</td>
+      <td>new Promise((res,rej)=>{})</td>
+    </tr>
+    <tr>
+      <td>Async/Await</td>
+      <td>Simpler syntax for promises</td>
+      <td>async function(){ await fetchData() }</td>
+    </tr>
+  </table>
+
+</body>
+</html>
